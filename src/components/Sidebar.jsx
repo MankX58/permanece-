@@ -14,7 +14,7 @@ import {
   UserCog,
 } from 'lucide-react'
 
-function Enlace({ id, texto, icono: Icono, pagina, setPagina }) {
+function Enlace({ id, texto, icono: Icono, pagina, setPagina, pendientes = 0 }) {
   const activo = pagina === id
 
   return (
@@ -35,12 +35,20 @@ function Enlace({ id, texto, icono: Icono, pagina, setPagina }) {
       <span className={'relative ' + (activo ? 'text-acento' : '')}>
         <Icono size={17} />
       </span>
-      <span className="relative">{texto}</span>
+      <span className="relative flex-1">{texto}</span>
+      {pendientes > 0 && (
+        <span
+          title="Asesorías por valorar"
+          className="relative min-w-5 h-5 px-1.5 rounded-full bg-primario text-[11px] font-semibold leading-5 text-center tabular-nums"
+        >
+          {pendientes}
+        </span>
+      )}
     </motion.button>
   )
 }
 
-function Sidebar({ abierto, pagina, setPagina, esMentor, esDocente, esAdmin, esCoordinador }) {
+function Sidebar({ abierto, pagina, setPagina, esMentor, esDocente, esAdmin, esCoordinador, porValorar = 0 }) {
   // Cada grupo corresponde a un rol; cada persona ve solo los grupos que le tocan.
   // Admin y coordinador no ven el grupo de estudiante: no piden asesorías. El docente solo da asesorías.
   const grupos = []
@@ -122,7 +130,13 @@ function Sidebar({ abierto, pagina, setPagina, esMentor, esDocente, esAdmin, esC
               <p className="px-3 pb-1 text-xs text-zinc-500">{grupo.titulo}</p>
             )}
             {grupo.enlaces.map((enlace) => (
-              <Enlace key={enlace.id} {...enlace} pagina={pagina} setPagina={setPagina} />
+              <Enlace
+                key={enlace.id}
+                {...enlace}
+                pagina={pagina}
+                setPagina={setPagina}
+                pendientes={grupo.titulo === 'Estudiante' && enlace.id === 'panel' ? porValorar : 0}
+              />
             ))}
           </div>
         ))}

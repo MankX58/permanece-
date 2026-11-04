@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import SelectorMateria from '../components/SelectorMateria.jsx'
 import Valoracion from '../components/Valoracion.jsx'
+import { MensajeMentor } from '../components/Retroalimentacion.jsx'
 import CajaClicable from '../components/CajaClicable.jsx'
 import { urgencias, maxCompaneros } from '../data.js'
 import Plegable from '../components/Plegable.jsx'
@@ -565,16 +566,9 @@ function MisSolicitudes({
 
                 {sesion?.pasada && (
                   <div className="mt-4 grid sm:grid-cols-2 gap-4">
-                    <div className="bg-fondo border border-borde rounded-xl p-3">
-                      <p className="text-xs font-semibold text-zinc-400 mb-1.5">Retroalimentación del mentor</p>
-                      {sesion.resumen ? (
-                        <p className="text-xs text-zinc-300">{sesion.resumen}</p>
-                      ) : (
-                        <p className="text-xs text-zinc-400">El mentor aún no deja retroalimentación.</p>
-                      )}
-                    </div>
-                    <div className="bg-fondo border border-borde rounded-xl p-3">
-                      <p className="text-xs font-semibold text-zinc-400 mb-1.5">Tu valoración</p>
+                    <MensajeMentor asesoria={sesion} />
+                    <div className="bg-fondo border border-borde rounded-xl p-4">
+                      <p className="text-sm font-semibold mb-2.5">Tu valoración</p>
                       <Valoracion asesoria={sesion} valorar={valorar} />
                     </div>
                   </div>

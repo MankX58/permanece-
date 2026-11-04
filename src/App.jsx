@@ -159,7 +159,7 @@ function App() {
   }
 
   function guardarResumen(id, resumen) {
-    enviar('/asesorias/' + id + '/resumen', 'PUT', { resumen }, 'Retroalimentación guardada y enviada.')
+    return enviar('/asesorias/' + id + '/resumen', 'PUT', { resumen }, 'Retroalimentación guardada y enviada.')
   }
 
   function atenderSolicitud(id) {
@@ -171,7 +171,7 @@ function App() {
   }
 
   function valorar(id, valoracion, comentario) {
-    enviar('/asesorias/' + id + '/valoracion', 'PUT', { valoracion, comentario }, 'Valoración guardada.')
+    return enviar('/asesorias/' + id + '/valoracion', 'PUT', { valoracion, comentario }, 'Valoración guardada.')
   }
 
   // El docente publica o quita un horario de atención que se repite cada semana.
@@ -452,6 +452,7 @@ function App() {
           esDocente={esDocente}
           esAdmin={esAdmin}
           esCoordinador={esCoordinador}
+          porValorar={asesorias.filter((a) => a.inscrita && a.pasada && !a.miValoracion && a.miAsistio !== false).length}
         />
         <div className="flex-1 flex flex-col min-w-0">
           <Header

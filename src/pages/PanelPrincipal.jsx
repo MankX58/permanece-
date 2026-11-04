@@ -6,6 +6,7 @@ import FilaHistorial from '../components/FilaHistorial.jsx'
 import CajaClicable from '../components/CajaClicable.jsx'
 import MiPromedio from '../components/MiPromedio.jsx'
 import Plegable from '../components/Plegable.jsx'
+import PorValorar from '../components/PorValorar.jsx'
 import { EnLinea } from '../components/Resumen.jsx'
 import { fechaCorta, esEsteMes, promedio } from '../fechas.js'
 import { lista, item, toque } from '../animaciones.js'
@@ -18,6 +19,7 @@ function PanelPrincipal({ asesorias, valorar, setPagina, abrirDetalle, promedios
   const historial = inscritas.filter((asesoria) => asesoria.pasada).reverse()
   const proxima = misSesiones[0]
 
+  const porValorar = historial.filter((asesoria) => !asesoria.miValoracion && asesoria.miAsistio !== false)
   const esteMes = historial.filter((asesoria) => esEsteMes(asesoria.fecha))
   const valoradas = historial.filter((asesoria) => asesoria.miValoracion)
   const calificacion = promedio(valoradas.map((asesoria) => asesoria.miValoracion))
@@ -77,6 +79,8 @@ function PanelPrincipal({ asesorias, valorar, setPagina, abrirDetalle, promedios
           },
         ]}
       />
+
+      <PorValorar pendientes={porValorar} valorar={valorar} />
 
       <CajaClicable
         onClick={proxima ? () => abrirDetalle(proxima.id) : undefined}

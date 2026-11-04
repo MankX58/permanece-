@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { X, Video, MapPin, CalendarPlus } from 'lucide-react'
 import Estrellas from './Estrellas.jsx'
 import Valoracion from './Valoracion.jsx'
+import { EditorRetro, MensajeMentor } from './Retroalimentacion.jsx'
 import { sesionDe, datosDeSesion } from './CamposSesion.jsx'
 import { fechaLarga, fechaCorta, horasDe, hace } from '../fechas.js'
 import { toque } from '../animaciones.js'
@@ -64,7 +65,6 @@ function DetalleAsesoria({
   catalogo = [],
 }) {
   const [enlace, setEnlace] = useState(asesoria.enlace || '')
-  const [resumen, setResumen] = useState(asesoria.resumen || '')
 
   useEffect(() => {
     function alTeclear(e) {
@@ -202,16 +202,9 @@ function DetalleAsesoria({
                   {asesoria.miAsistio === true ? 'asististe' : asesoria.miAsistio === false ? 'no asististe' : 'sin registrar'}
                 </span>
               </p>
-              {asesoria.resumen ? (
-                <p className="text-sm text-zinc-300">
-                  <span className="text-zinc-400">{asesoria.tutor}: </span>
-                  {asesoria.resumen}
-                </p>
-              ) : (
-                <p className="text-sm text-zinc-400">El mentor aún no deja retroalimentación.</p>
-              )}
-              <div className="mt-4 max-w-xs">
-                <p className="text-xs text-zinc-400 mb-1.5">Tu valoración</p>
+              <MensajeMentor asesoria={asesoria} />
+              <div className="mt-4 rounded-xl bg-tarjeta border border-borde p-4">
+                <p className="text-sm font-semibold mb-2.5">Tu valoración</p>
                 <Valoracion asesoria={asesoria} valorar={valorar} />
               </div>
             </Seccion>
@@ -295,23 +288,7 @@ function DetalleAsesoria({
 
               {pasada && (
                 <Seccion titulo="Tu retroalimentación">
-                  <textarea
-                    value={resumen}
-                    onChange={(e) => setResumen(e.target.value)}
-                    rows={4}
-                    placeholder="Temas vistos, avances y recomendaciones para seguir."
-                    className={claseCampo + ' w-full'}
-                  />
-                  <div className="flex justify-end mt-2">
-                    <motion.button
-                      {...toque}
-                      disabled={resumen.trim() === '' || resumen.trim() === (asesoria.resumen || '')}
-                      onClick={() => guardarResumen(asesoria.id, resumen)}
-                      className="bg-primario hover:bg-red-700 disabled:opacity-40 rounded-lg px-4 py-2 text-sm font-semibold"
-                    >
-                      {asesoria.resumen ? 'Actualizar' : 'Guardar y avisar'}
-                    </motion.button>
-                  </div>
+                  <EditorRetro asesoria={asesoria} guardarResumen={guardarResumen} />
                 </Seccion>
               )}
             </>

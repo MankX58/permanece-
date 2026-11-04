@@ -22,6 +22,7 @@ import CajaClicable from '../components/CajaClicable.jsx'
 import CamposSesion, { sesionVacia, sesionDe, datosDeSesion } from '../components/CamposSesion.jsx'
 import { urgencias } from '../data.js'
 import { EnLinea } from '../components/Resumen.jsx'
+import { EditorRetro } from '../components/Retroalimentacion.jsx'
 import Plegable from '../components/Plegable.jsx'
 import HorariosDocente from '../components/HorariosDocente.jsx'
 import { fechaCorta, mesDe, diaDe, horasDe, promedio, hace } from '../fechas.js'
@@ -158,7 +159,6 @@ function PortalMentores({
   const [formulario, setFormulario] = useState(formularioVacio)
   const [respondiendo, setRespondiendo] = useState(null)
   const [editando, setEditando] = useState(null)
-  const [resumenes, setResumenes] = useState({})
   const [abierta, setAbierta] = useState(null)
   const [verTodo, setVerTodo] = useState(false)
 
@@ -770,8 +770,6 @@ function PortalMentores({
 
               const valores = asesoria.asistentes.filter((p) => p.valoracion).map((p) => p.valoracion)
               const media = promedio(valores)
-              const borrador = resumenes[asesoria.id] ?? asesoria.resumen ?? ''
-              const sinCambios = borrador.trim() === (asesoria.resumen || '')
 
               return (
                 <CajaClicable
@@ -820,26 +818,7 @@ function PortalMentores({
                   <Despliegue abierta={abierta} clave={registro.clave}>
                     <Asistentes personas={asesoria.asistentes} conValoracion />
                     <div className="pt-4">
-                      <p className="text-xs text-zinc-400 mb-1.5">
-                        Retroalimentación para {asesoria.privada ? 'el estudiante' : 'los estudiantes'}
-                      </p>
-                      <textarea
-                        value={borrador}
-                        onChange={(e) => setResumenes({ ...resumenes, [asesoria.id]: e.target.value })}
-                        rows={3}
-                        placeholder="Temas vistos, avances y recomendaciones para seguir."
-                        className={claseCampo + ' w-full text-xs'}
-                      />
-                      <div className="flex justify-end mt-2">
-                        <motion.button
-                          {...toque}
-                          disabled={borrador.trim() === '' || sinCambios}
-                          onClick={() => guardarResumen(asesoria.id, borrador)}
-                          className="bg-primario hover:bg-red-700 disabled:opacity-40 rounded-md px-3 py-1 text-xs font-semibold"
-                        >
-                          {asesoria.resumen ? 'Actualizar' : 'Guardar y avisar'}
-                        </motion.button>
-                      </div>
+                      <EditorRetro asesoria={asesoria} guardarResumen={guardarResumen} />
                     </div>
                   </Despliegue>
                 </CajaClicable>
